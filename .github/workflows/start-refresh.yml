@@ -1,7 +1,7 @@
-# Starts the daily job refresh of the private repo Bishoy202/Junior-QA-Platform.
+# Starts the daily job refresh of the private repo Bishoy202/Job-Search.
 # GitHub never fired the schedule inside that repo (private, free plan: 0 schedule runs 2026-10-22..24), while a public
 # repo's schedule does fire. Needs the repository secret QA_PLATFORM_DISPATCH_TOKEN: a fine-grained token limited to
-# Junior-QA-Platform with "Actions: Read and write".
+# Job-Search with "Actions: Read and write".
 name: Start the daily job refresh
 on:
   schedule:
@@ -15,10 +15,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Start daily-refresh.yml in Junior-QA-Platform (once a day)
+      - name: Start daily-refresh.yml in Job-Search (once a day)
         env:
           TOKEN: ${{ secrets.QA_PLATFORM_DISPATCH_TOKEN }}
-          API: https://api.github.com/repos/Bishoy202/Junior-QA-Platform/actions/workflows/daily-refresh.yml
+          API: https://api.github.com/repos/Bishoy202/Job-Search/actions/workflows/daily-refresh.yml
         run: |
           test -n "$TOKEN" || { echo "::error::the secret QA_PLATFORM_DISPATCH_TOKEN is missing"; exit 1; }
           today=$(date -u +%F)
